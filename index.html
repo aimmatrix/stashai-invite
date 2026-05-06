@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#111827" />
+<meta name="robots" content="noindex" />
+<title>Join a Stash AI savings goal</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, #0b1220 0%, #111827 60%, #0b1220 100%);
+    color: #f9fafb;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+main {
+    width: 100%;
+    max-width: 420px;
+    background: #1f2937;
+    border-radius: 24px;
+    padding: 32px 24px 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    border: 1px solid #2e3a4f;
+}
+.brand {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #10b981;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.emoji { font-size: 64px; line-height: 1; margin: 8px 0 12px; min-height: 64px; }
+h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 700;
+    color: #ffffff;
+}
+.subhead {
+    font-size: 14px;
+    color: #9ca3af;
+    margin: 0 0 20px;
+    line-height: 1.5;
+    min-height: 21px;
+}
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #374151;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 4px 0 8px;
+    display: none;
+}
+.progress-fill {
+    height: 100%;
+    background: #10b981;
+    border-radius: 999px;
+    width: 0%;
+    transition: width 800ms ease;
+}
+.caption {
+    font-size: 13px;
+    color: #9ca3af;
+    margin: 0 0 24px;
+    display: none;
+}
+.notice {
+    background: #1e3a2f;
+    border: 1px solid rgba(16,185,129,0.25);
+    color: #6ee7b7;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    border: 0;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: inherit;
+}
+.btn-primary { background: #10b981; color: #000; }
+.btn-primary:active { transform: scale(0.99); }
+.btn-secondary {
+    background: transparent;
+    color: #f9fafb;
+    border: 1px solid #374151;
+}
+.store-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+.store-row .btn { margin-top: 0; flex: 1; font-size: 13px; padding: 12px; }
+.code-pill {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #0f1a2b;
+    border: 1px dashed #374151;
+    color: #9ca3af;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.code-pill strong { color: #f9fafb; letter-spacing: 0.18em; }
+.footer {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<main>
+    <div class="brand">Stash AI</div>
+    <div class="emoji" id="emoji" aria-hidden="true">🎯</div>
+    <h1 id="title">Join a Stash AI goal</h1>
+    <p class="subhead" id="subhead">Save together with friends and family on Stash AI.</p>
+    <div class="progress-track" id="progressTrack" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="caption" id="caption"></p>
+    <div class="notice" id="notice">📊 Tracking only — no real money moves yet. Virtual wallet coming soon.</div>
+    <button id="open-app" class="btn btn-primary" type="button">Open in Stash AI</button>
+    <div class="store-row">
+        <a id="ios-store" class="btn btn-secondary" href="https://apps.apple.com/app/stash-ai/id6747508538" rel="noopener">App Store</a>
+        <a id="android-store" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.ammadd04.stashai" rel="noopener">Google Play</a>
+    </div>
+    <div class="code-pill">Invite code: <strong id="codePill">------</strong></div>
+    <p class="footer">If the app doesn't open automatically, install Stash AI and use the invite code above on the Goals tab.</p>
+</main>
+<script>
+(function () {
+    var SUPABASE_URL = 'https://inilmwnucqhxdnznlidt.supabase.co';
+    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluaWxtd251Y3FoeGRuem5saWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk2MTYzODgsImV4cCI6MjA4NTE5MjM4OH0.s3uGeLd3joUukjTrRi0acWVgPLrs1Vxdr1t6Cd_KieM';
+    var IOS_URL = 'https://apps.apple.com/app/stash-ai/id6747508538';
+    var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.ammadd04.stashai';
+
+    function $(id) { return document.getElementById(id); }
+    function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+
+    // ── Read code from URL (?c=CODE or ?code=CODE or last path segment) ──
+    function extractCode() {
+        var qs = new URLSearchParams(window.location.search);
+        var c = qs.get('c') || qs.get('code') || '';
+        if (!c) {
+            // path like /storage/v1/object/public/invite/i.html?... — only query supported
+            // but if someone hand-crafts a /invite/CODE.html style URL, try the last segment
+            var seg = window.location.pathname.split('/').filter(Boolean).pop() || '';
+            if (/^[A-Za-z0-9]{1,16}$/.test(seg) && seg.indexOf('.') === -1) c = seg;
+        }
+        c = (c || '').trim().toUpperCase();
+        return /^[A-Z0-9]{1,16}$/.test(c) ? c : null;
+    }
+
+    var code = extractCode();
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    var isAndroid = /android/i.test(ua);
+    var isMobile = isIOS || isAndroid;
+
+    if (!code) {
+        setText('title', 'Invite link looks off');
+        setText('subhead', 'We could not read an invite code from this link. Ask the sender to share the goal again.');
+        $('notice').style.display = 'none';
+        $('open-app').style.display = 'none';
+        $('codePill').textContent = '—';
+        return;
+    }
+
+    setText('codePill', code);
+
+    var deepLink = 'stashai://join-goal/' + code;
+
+    // ── Fetch goal preview to render a real card (best-effort) ──
+    function fetchPreview() {
+        return fetch(SUPABASE_URL + '/rest/v1/rpc/get_goal_preview_by_code', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+            },
+            body: JSON.stringify({ p_invite_code: code }),
+        }).then(function (r) {
+            if (!r.ok) return null;
+            return r.json();
+        }).catch(function () { return null; });
+    }
+
+    function renderPreview(p) {
+        if (!p) return;
+        if (p.error === 'invalid_code') {
+            setText('title', 'Invite not found');
+            setText('subhead', "This invite code doesn't match any active goal. It may have expired or been mistyped.");
+            $('notice').style.display = 'none';
+            return;
+        }
+        if (p.emoji) setText('emoji', p.emoji);
+        if (p.name) setText('title', 'Join "' + p.name + '"');
+        if (typeof p.percent_complete === 'number' && typeof p.target_amount === 'number') {
+            var pct = Math.max(0, Math.min(100, p.percent_complete));
+            $('progressTrack').style.display = 'block';
+            $('caption').style.display = 'block';
+            // small delay so the bar animates
+            setTimeout(function () { $('progressFill').style.width = pct + '%'; }, 50);
+            var t = formatAmount(p.target_amount);
+            var c = formatAmount(p.current_amount || 0);
+            setText('subhead', pct + '% of ' + t + ' saved');
+            setText('caption', c + ' of ' + t + ' so far');
+        }
+    }
+
+    function formatAmount(n) {
+        if (n == null) return '0';
+        if (n >= 1000) {
+            var s = (n / 1000).toFixed(1);
+            return s.replace(/\.0$/, '') + 'k';
+        }
+        try {
+            return Number(n).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        } catch (e) { return String(n); }
+    }
+
+    function go(url) { window.location.href = url; }
+
+    function attemptOpen() {
+        var didLeave = false;
+        function onHide() { didLeave = true; }
+        document.addEventListener('visibilitychange', onHide, { once: true });
+        window.addEventListener('pagehide', onHide, { once: true });
+        window.addEventListener('blur', onHide, { once: true });
+
+        try { window.location.href = deepLink; } catch (e) {}
+
+        setTimeout(function () {
+            document.removeEventListener('visibilitychange', onHide);
+            window.removeEventListener('pagehide', onHide);
+            window.removeEventListener('blur', onHide);
+            if (didLeave) return;
+            if (document.visibilityState === 'hidden') return;
+            go(isIOS ? IOS_URL : ANDROID_URL);
+        }, 1500);
+    }
+
+    $('open-app').addEventListener('click', attemptOpen);
+
+    // Hide irrelevant store button
+    if (isIOS) { $('android-store').style.display = 'none'; }
+    else if (isAndroid) { $('ios-store').style.display = 'none'; }
+
+    fetchPreview().then(renderPreview);
+
+    if (isMobile) {
+        // Auto-attempt on first paint so taps from messengers feel instant.
+        setTimeout(attemptOpen, 300);
+    }
+})();
+</script>
+</body>
+</html>
